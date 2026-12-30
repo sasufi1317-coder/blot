@@ -1,10 +1,10 @@
 # Blot
 
-A reproducible pipeline for Western blot densitometry with built-in quality control, with a command-line interface and a graphical interface.
+A reproducible tool for Western blot densitometry with built-in quality control. Blot is used through a graphical interface, with a command-line tool for scripting.
 
-Blot turns a blot image into a quantified, analysis-ready workbook and a set of figures with one command. It applies the same background subtraction, lane integration and ratio to every lane, so the readout no longer depends on where a region of interest was drawn by hand. It flags saturated and undetectable bands, never counts an untested band as zero, corrects grouped comparisons for multiple testing, and writes a numbered legend and a results paragraph for each figure. It can read blots directly from a PowerPoint figure, and it separates a fused multi-panel composite into its panels automatically.
+Blot turns a blot image into a quantified, analysis-ready workbook and a set of figures. It applies the same background subtraction, lane integration and ratio to every lane, so the readout no longer depends on where a region of interest was drawn by hand. It flags saturated and undetectable bands, never counts an untested band as zero, corrects grouped comparisons for multiple testing, and writes a numbered legend and a results paragraph for each figure. It can read blots directly from a PowerPoint figure, and it separates a fused multi-panel composite into its panels automatically.
 
-This is the open reference implementation that accompanies the SoftwareX article. The same pipeline is also available through a graphical interface, a pre-built Windows application that runs in a local web browser, so an image or a figure can be quantified interactively with no command line and no Python installation. The command-line and the graphical interface run the identical pipeline and produce identical output from the same configuration.
+Blot is used through a graphical interface: a pre-built Windows application that opens in a local web browser, where a blot image or a PowerPoint figure is loaded and quantified interactively, with nothing to install. This repository is the open reference implementation behind that application, and it documents the same pipeline as a command-line tool for scripting and batch use. The graphical interface and the command line run the identical pipeline and produce identical output from the same configuration.
 
 ## Installation
 
