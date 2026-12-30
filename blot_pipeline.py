@@ -882,21 +882,42 @@ def _lane_names_multi(rows, centres, minL, scale):
     return [" ".join(lab[i] for lab in per_row if lab[i]) for i in range(N)]
 
 def _lane_centres(gray_inv, ctrl_box, n_hint):
+    """Lane centres from the loading-control strip, placed on the control's own bands
+    so the dividers fall in the gaps between bands, not across them. The column profile
+    is taken over the band rows only (not the whole strip, whose membrane mottling adds
+    spurious peaks) and smoothed by about half the expected lane pitch, so each band is a
+    single hump and a band read as a doublet cannot split into two lanes. The target is
+    then quantified at these same control positions, which aligns it to the control and,
+    where the target carries an extra lane the control does not, drops it."""
     x0, y0, x1, y1 = ctrl_box; W = gray_inv.shape[1]
-    prof = uniform_filter1d(gray_inv[y0:y1, :].sum(0), 7)
-    dist = max(5, int(W*0.02)); base = max(prof.max(), 1e-9)
-    pk, _ = find_peaks(prof, distance=dist, prominence=0.08*base)
-    pk = list(pk)
-    # When the detected count misses the expected lane count, ease the prominence
-    # and keep the n_hint most prominent peaks: grouped or unevenly spaced lanes
-    # sit on their own bands far better than on a forced even grid.
-    if n_hint and len(pk) != n_hint:
-        for frac in (0.05, 0.035, 0.025, 0.018, 0.012):
-            p2, pr2 = find_peaks(prof, distance=dist, prominence=frac*base)
-            if len(p2) >= n_hint:
-                pk = list(np.sort(p2[np.argsort(pr2["prominences"])[-n_hint:]])); break
-    if n_hint and len(pk) >= 2 and len(pk) != n_hint: pk = lattice(pk[0], pk[-1], n_hint)
-    if n_hint and len(pk) < 2: pk = lattice(int(W*0.12), int(W*0.9), n_hint)
+    strip = gray_inv[y0:y1, :]
+    # restrict to the dark band stripe, so membrane background does not add peaks
+    if strip.shape[0] > 3:
+        rmean = uniform_filter1d(strip.mean(1), 3)
+        if rmean.max() > 0:
+            rows = np.where(rmean > 0.45 * rmean.max())[0]
+            if rows.size: strip = strip[rows.min():rows.max() + 1, :]
+    raw = strip.sum(0).astype(float)
+    if n_hint and n_hint >= 2:
+        pitch = W / float(n_hint)
+        prof = uniform_filter1d(raw, max(5, int(pitch * 0.5)))
+        base = max(prof.max(), 1e-9); dist = max(3, int(pitch * 0.55))
+        pk = None
+        for frac in np.linspace(0.14, 0.004, 40):
+            cand, props = find_peaks(prof, distance=dist, prominence=frac * base)
+            if len(cand) >= n_hint:
+                pk = np.sort(cand[np.argsort(props["prominences"])[-n_hint:]]); break
+        if pk is None:
+            cand, props = find_peaks(prof, distance=dist)
+            pk = np.sort(cand[np.argsort(props["prominences"])[-n_hint:]]) if len(cand) >= n_hint else cand
+        c = [float(x) for x in pk]
+        if len(c) == n_hint: return c
+        if len(c) >= 2: return lattice(c[0], c[-1], n_hint)
+        return lattice(int(W * 0.1), int(W * 0.9), n_hint)
+    # no lane count known: keep the stable-count peak behaviour
+    prof = uniform_filter1d(raw, 7)
+    dist = max(5, int(W * 0.02)); base = max(prof.max(), 1e-9)
+    pk, _ = find_peaks(prof, distance=dist, prominence=0.08 * base)
     return [float(x) for x in pk]
 
 def cmd_auto(a):

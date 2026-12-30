@@ -1,0 +1,61 @@
+{
+ "panels": {
+  "Blot": {
+   "title": "Blot",
+   "image": "single_Blot.png",
+   "group": "Blot",
+   "strips": {
+    "Blot": [
+     1,
+     410,
+     2,
+     60
+    ],
+    "Loading": [
+     1,
+     410,
+     74,
+     137
+    ]
+   },
+   "lanes": [
+    [
+     "L1",
+     41.0
+    ],
+    [
+     "L2",
+     106.6
+    ],
+    [
+     "L3",
+     172.2
+    ],
+    [
+     "L4",
+     237.8
+    ],
+    [
+     "L5",
+     303.4
+    ],
+    [
+     "L6",
+     369.0
+    ]
+   ],
+   "control": "Loading",
+   "refine": true,
+   "metrics": [
+    {
+     "name": "Blot / Loading, fold over L1",
+     "num": "Blot",
+     "ref": [
+      "L1"
+     ],
+     "den": "Loading"
+    }
+   ]
+  }
+ }
+}
