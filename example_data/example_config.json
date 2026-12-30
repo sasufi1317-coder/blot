@@ -1,0 +1,12 @@
+{"panels": {
+  "ExampleBlot": {
+    "title": "Example blot, six lanes (control, three treatments, two references)",
+    "image": "example_blot.png",
+    "strips": {"Target": [20, 560, 55, 105], "Loading": [20, 560, 175, 225]},
+    "lanes": [["Ctrl", 60], ["T1", 160], ["T2", 260], ["T3", 360], ["Ref1", 460], ["Ref2", 560]],
+    "control": "Loading", "refine": true,
+    "metrics": [
+      {"name": "Target / Loading, fold over control", "num": "Target", "den": "Loading", "ref": ["Ctrl"]}
+    ]
+  }
+}}

@@ -1,0 +1,81 @@
+{
+ "panels": {
+  "Beta-cat": {
+   "title": "Beta-cat",
+   "image": "single_Beta-cat.png",
+   "group": "Beta-cat",
+   "strips": {
+    "Beta-cat": [
+     1,
+     550,
+     2,
+     39
+    ],
+    "Actin": [
+     1,
+     550,
+     53,
+     90
+    ]
+   },
+   "lanes": [
+    [
+     "M",
+     66.0
+    ],
+    [
+     "D1-48",
+     108.9
+    ],
+    [
+     "D1-60",
+     151.8
+    ],
+    [
+     "D2-48",
+     194.7
+    ],
+    [
+     "D2-60",
+     237.6
+    ],
+    [
+     "D3-48",
+     280.5
+    ],
+    [
+     "D3-60",
+     323.4
+    ],
+    [
+     "D4-48",
+     366.3
+    ],
+    [
+     "D4-60",
+     409.2
+    ],
+    [
+     "CCCP",
+     452.1
+    ],
+    [
+     "Nig",
+     495.0
+    ]
+   ],
+   "control": "Actin",
+   "refine": true,
+   "metrics": [
+    {
+     "name": "Beta-cat / Actin, fold over D1-48",
+     "num": "Beta-cat",
+     "ref": [
+      "D1-48"
+     ],
+     "den": "Actin"
+    }
+   ]
+  }
+ }
+}
